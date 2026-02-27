@@ -1,0 +1,28 @@
+services:
+  ojs:
+    build: .
+    container_name: ojs_35
+    ports:
+      - "8082:80"
+    volumes:
+      - ./ojs:/var/www/html
+      - ./ojs-files:/var/www/html/files
+      - ./php-upload.ini:/usr/local/etc/php/conf.d/99-upload.ini
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    ports:
+      - "3311:3306"
+    container_name: ojs_db_35
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ojs35
+      MYSQL_USER: ojsuser
+      MYSQL_PASSWORD: ojspassword
+    volumes:
+      - ojs35_db_data:/var/lib/mysql
+
+volumes:
+  ojs35_db_data:
